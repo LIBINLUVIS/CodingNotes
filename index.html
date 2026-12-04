@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My learning notes</title>
+  <meta name="description" content="My PDF learning notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <header class="brand">
+          <h1>My <mark>learning</mark> notes</h1>
+          <p class="owner-only">Upload a PDF, add a short description, read it on the right.</p>
+          <p class="guest-only">Pick a note from the list to read it on the right.</p>
+        </header>
+
+        <!-- Upload card (visible only when signed in) -->
+        <form id="upload-form" class="card owner-only" novalidate>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file-input" class="sr-only" accept="application/pdf,.pdf">
+            <span class="pdf-badge" aria-hidden="true">PDF</span>
+            <span class="dropzone-text">
+              <strong id="drop-title">Choose a PDF</strong>
+              <small id="drop-sub">or drop it here</small>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="title-input" maxlength="120" placeholder="Defaults to the file name">
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="desc-input" rows="3" maxlength="1000"
+              placeholder="What is this note about? e.g. Transformer attention, mid-sem revision"></textarea>
+          </label>
+
+          <button type="submit" id="upload-btn" class="btn btn-primary" disabled>Upload note</button>
+          <p id="upload-msg" class="msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="notes" aria-labelledby="notes-heading">
+          <div class="notes-head">
+            <h2 id="notes-heading">Notes</h2>
+            <span id="notes-count" class="muted">0 files</span>
+          </div>
+          <input type="search" id="search-input" class="search" placeholder="Search title or description"
+            aria-label="Search notes">
+          <p id="list-msg" class="msg" role="status" aria-live="polite"></p>
+          <ul id="notes-list" class="notes-list"></ul>
+          <p id="notes-empty" class="notes-empty" hidden></p>
+        </section>
+      </div>
+
+      <footer class="sidebar-foot">
+        <span id="auth-text" class="muted">Loading…</span>
+        <button type="button" id="auth-btn" class="link-btn" hidden>Sign in</button>
+      </footer>
+    </aside>
+
+    <!-- ============ Reader ============ -->
+    <main class="reader" id="reader">
+      <div id="reader-empty" class="reader-empty">
+        <svg width="104" height="80" viewBox="0 0 104 80" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="76" rx="3" stroke="currentColor" stroke-width="2"/>
+          <rect x="55" y="1" width="46" height="76" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M9 18h30M9 25h30M9 32h20" stroke="currentColor" stroke-width="2"/>
+          <rect x="62" y="20" width="26" height="6" fill="#f5d33b"/>
+          <path d="M63 17h30M63 32h30" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h2>Pick a note to read</h2>
+        <p class="owner-only">Upload a PDF on the left, then click it to open it here.</p>
+        <p class="guest-only">Click a note on the left to open it here.</p>
+      </div>
+
+      <article id="reader-doc" class="reader-doc" hidden>
+        <header class="doc-head">
+          <div class="doc-info">
+            <h2 id="doc-title"></h2>
+            <p id="doc-desc"></p>
+            <p id="doc-meta" class="muted"></p>
+          </div>
+          <div class="doc-actions">
+            <a id="doc-open" class="btn btn-ghost" target="_blank" rel="noopener">Open in new tab</a>
+            <a id="doc-download" class="btn btn-ghost">Download</a>
+            <button type="button" id="doc-delete" class="btn btn-danger owner-only">Delete</button>
+          </div>
+        </header>
+        <iframe id="doc-frame" title="PDF viewer"></iframe>
+      </article>
+    </main>
+  </div>
+
+  <!-- Sign-in dialog -->
+  <dialog id="signin-dialog">
+    <form id="signin-form" class="signin">
+      <h2>Sign in</h2>
+      <p class="muted">Only the owner can upload and delete notes.</p>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="signin-email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="signin-password" autocomplete="current-password" required>
+      </label>
+      <p id="signin-msg" class="msg" role="status" aria-live="polite"></p>
+      <div class="signin-actions">
+        <button type="button" id="signin-cancel" class="btn btn-ghost">Cancel</button>
+        <button type="submit" id="signin-submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
